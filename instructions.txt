@@ -1,0 +1,179 @@
+reemplazar Bootstrap, solo sobrescribir y extender). Debes entregar solo HTML + CSS + JavaScript, sin funcionalidad de backend y sin frameworks adicionales (no React/Vue). El objetivo es tener diseños listos para después convertirlos en componentes reales.
+
+0) Restricciones y alcance
+	•	Bootstrap: 4.6 (clases y markup compatibles).
+	•	Salida: archivos estáticos:
+	•	/index.html (dashboard principal)
+	•	/components.html (catálogo: todos los componentes uno a uno)
+	•	/assets/css/macvision.css (tema principal)
+	•	/assets/css/macvision-variables.css (tokens/variables CSS)
+	•	/assets/js/macvision.js (solo interacciones visuales)
+	•	No funcionalidad real:
+	•	Los botones, links, forms, etc. solo demuestran estados visuales.
+	•	JS solo para toggles visuales (sidebar collapse, theme toggle, dropdown fake, etc.), sin llamadas a servidor.
+	•	Dependencias externas permitidas:
+	•	Bootstrap 4.6 CSS/JS
+	•	jQuery (por ser parte común en BS4)
+	•	Popper.js (por tooltips/dropdowns de BS4)
+	•	Opcional: Font Awesome (solo iconos) o un set de íconos en SVG inline.
+	•	Accesibilidad mínima: contraste legible, focus visible, hover/active/disabled/aria states simulados.
+
+⸻
+
+1) Concepto visual “MacVision” (glassmorphism moderno)
+
+Crea un estilo inspirado en “macOS/visionOS”:
+	•	Glass moderno (no exagerado):
+	•	paneles con blur sutil: backdrop-filter: blur(16px) saturate(160%);
+	•	transparencia controlada: fondos con rgba(255,255,255,0.08) en dark y rgba(255,255,255,0.55) en light.
+	•	bordes finos con rgba(255,255,255,0.20) + sombras suaves (2 niveles: elevation-1 y elevation-2).
+	•	Estructura por capas: background con gradiente + “noise overlay” opcional (CSS), luego cards sólidas o semi-glass.
+	•	Tipografía: sistema (San Francisco-like): -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, ...
+	•	Esquinas: radius consistente (ej. 14px en cards, 12px inputs, 10px botones).
+	•	Motion: transiciones suaves (150–220ms) con cubic-bezier.
+	•	Dark/Light mode: soportar ambos con variables CSS.
+	•	No neumorphism puro. (nada de sombras internas extremas).
+
+⸻
+
+2) Arquitectura CSS (tokens + componentes + utilidades)
+
+Debe existir un archivo de variables/tokens y el tema principal.
+
+2.1 /assets/css/macvision-variables.css
+Define variables CSS para:
+	•	Colores base (bg, surface, surface2, text, muted, border)
+	•	Colores de estado (primary, success, warning, danger, info)
+	•	Glass (glass-bg, glass-border, glass-shadow, blur strength)
+	•	Elevation (shadow-sm, shadow-md)
+	•	Radius (radius-sm, radius-md, radius-lg)
+	•	Spacing y tamaños (sidebar width, topbar height)
+	•	Focus ring
+	•	Z-index layers
+	•	Modo data-theme="dark" y data-theme="light" en html o body.
+
+2.2 /assets/css/macvision.css
+Organiza por secciones (comentadas):
+	1.	Reset/typography base
+	2.	Layout (topbar, sidebar, content, footer)
+	3.	Glass utilities (.mv-glass, .mv-surface, .mv-elev-1/2)
+	4.	Bootstrap overrides (btn, card, dropdown, nav, table, form-control, modal, etc.)
+	5.	Componentes custom (widgets del dashboard)
+	6.	Utilities extra (blur levels, text-muted variants, separators, etc.)
+
+⸻
+
+3) Layout del dashboard (inspirado en AdminLTE)
+
+En /index.html crea un dashboard completo con:
+	•	Topbar fija (altura aprox 56–64px):
+	•	brand/logo a la izquierda
+	•	search input (estilo glass)
+	•	icons/actions (notifications, user menu dropdown)
+	•	botón para colapsar sidebar (visual)
+	•	toggle light/dark
+	•	Sidebar lateral:
+	•	ancho 260px (normal), 80px (collapsed)
+	•	navegación con secciones + headers
+	•	item active, hover, badges, icons
+	•	un mini user panel (avatar + nombre + estado)
+	•	Content wrapper con:
+	•	breadcrumb / page title
+	•	row de KPIs (cards pequeñas)
+	•	1 chart placeholder (solo caja, sin chart real)
+	•	tabla de “Recent activity”
+	•	sección de “Quick actions”
+	•	Footer fijo o al final del contenido con estilo sutil.
+
+Debe existir diseño para:
+	•	Sidebar collapsed (solo íconos + tooltip visual opcional)
+	•	Mobile: sidebar offcanvas (solo visual, con overlay)
+
+⸻
+
+4) Catálogo completo de componentes (uno por uno)
+
+En /components.html crea una página tipo “UI Kit” que muestre cada componente con sus estados.
+Cada bloque debe incluir:
+	•	título del componente
+	•	ejemplo normal
+	•	ejemplo hover/active/disabled (si aplica)
+	•	variantes de color (primary/success/warning/danger/info)
+	•	version light y dark (si puedes, con switch)
+
+Lista de componentes a cubrir:
+	1.	Buttons: .btn (primary, outline, ghost custom), sizes, disabled, icon buttons
+	2.	Button groups, dropdown buttons
+	3.	Alerts (dismissible visual)
+	4.	Badges, pills
+	5.	Cards: normal, glass, solid, header/footer, list inside
+	6.	Forms:
+	•	input text, password, email
+	•	textarea
+	•	select
+	•	checkboxes y radios (custom look)
+	•	switches (custom)
+	•	input group
+	•	validation states (valid/invalid)
+	7.	Navbar/topbar variations
+	8.	Sidebar menu item states + submenu collapsed
+	9.	Tables:
+	•	default
+	•	striped
+	•	hover
+	•	compact
+	•	table with actions column
+	10.	Pagination
+	11.	Breadcrumbs
+	12.	Progress bars
+	13.	Spinners / loaders (CSS)
+	14.	Modals (glass modal + backdrop)
+	15.	Tooltips/popovers (estilo)
+	16.	Tabs / pills nav
+	17.	Accordions (collapse)
+	18.	Toasts / notifications (visual)
+	19.	Dropdowns / menus (glass)
+	20.	List groups
+	21.	Avatars (sizes + status dot)
+	22.	Chips/tags (custom)
+	23.	Empty states (placeholder)
+	24.	Widgets:
+
+	•	KPI card
+	•	“stat with sparkline placeholder”
+	•	activity timeline
+	•	file card
+	•	settings card
+
+⸻
+
+5) JavaScript (solo UI)
+
+En /assets/js/macvision.js implementa únicamente:
+	•	Toggle sidebar collapsed (agregar/quitar clase sidebar-collapsed)
+	•	Toggle dark/light (set data-theme)
+	•	Mobile sidebar open/close con overlay
+	•	Simular dropdown user/notifications (si no usas los de BS4, ok, pero debe verse bien)
+	•	Guardar theme/sidebar state en localStorage
+
+No uses librerías extra.
+
+⸻
+
+6) Convenciones de clases custom
+
+Usa prefijo mv- para todo lo nuevo:
+	•	.mv-glass, .mv-surface, .mv-topbar, .mv-sidebar, .mv-footer, .mv-kpi-card, etc.
+No rompas clases de Bootstrap, solo extiéndelas.
+
+⸻
+
+7) Entrega final
+
+Devuelve:
+	•	El contenido completo de los 5 archivos (2 HTML + 2 CSS + 1 JS)
+	•	Con comentarios claros en el CSS
+	•	Con HTML limpio, semántico, y layout responsive
+	•	Con ejemplos completos en components.html (no solo 1–2 cosas)
+
+Objetivo: que yo pueda copiar/pegar tal cual y tener un dashboard visual completo tipo AdminLTE, pero con estética MacVision glass moderna, encima de Bootstrap 4.6.

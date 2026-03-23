@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacVision Components</title>
+    
+    <!-- Bootstrap 4.6 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+    
+    <!-- MacVision Theme -->
+    <link rel="stylesheet" href="assets/css/macvision-variables.css">
+    <link rel="stylesheet" href="assets/css/macvision.css">
+
+    <style>
+        /* Component showcase styles */
+        body {
+            background: var(--mv-bg);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Add noise overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)' opacity='0.075'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.5;
+            z-index: 0;
+            animation: noise 8s steps(8) infinite;
+        }
+
+        /* Neumorphic button effects */
+        .neumorphic-btn {
+            transition: all 0.2s ease-in-out;
+        }
+
+        .neumorphic-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.15), 
+                       -10px -10px 20px rgba(255,255,255,0.15);
+        }
+
+        .neumorphic-btn:active {
+            transform: translateY(0);
+            box-shadow: inset 8px 8px 16px rgba(0,0,0,0.15),
+                       inset -8px -8px 16px rgba(255,255,255,0.15);
+        }
+
+        .component-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-radius: var(--mv-radius-lg);
+            background: var(--mv-surface);
+            border: 1px solid var(--mv-glass-border);
+        }
+        
+        .component-title {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--mv-border);
+        }
+
+        .component-demo {
+            margin-bottom: 1.5rem;
+        }
+
+        .component-demo > * {
+            margin: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Theme Toggle -->
+    <div class="position-fixed" style="top: 1rem; right: 1rem; z-index: 1060;">
+        <div class="d-flex align-items-center">
+            <button id="theme-toggle" class="btn mv-glass-soft">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="theme-icon-light">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="theme-icon-dark" style="display: none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+            <span class="ml-2 theme-text">Light Mode</span>
+        </div>
+    </div>
+
+    <div class="container-fluid py-5">
+        <div class="d-flex align-items-center justify-content-between mb-5">
+            <h1>MacVision Components</h1>
+            <div class="d-flex">
+                <button class="btn mv-glass-soft mr-2" onclick="document.body.classList.toggle('show-glass')">
+                    Toggle Glass Effects
+                </button>
+                <button class="btn mv-glass-soft" onclick="document.body.classList.toggle('show-neumorphism')">
+                    Toggle Neumorphism
+                </button>
+            </div>
+        </div>
+
+        <!-- Glass Effects Showcase -->
+        <section class="component-section mv-glass show-glass">
+            <h2 class="component-title">Glass Effects</h2>
+            
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="mv-glass-weak p-4 text-center mb-4">
+                        <h6 class="mb-2">Weak Glass</h6>
+                        <p class="mb-0 small mv-text-muted">Light transparency, subtle blur</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mv-glass-soft p-4 text-center mb-4">
+                        <h6 class="mb-2">Soft Glass</h6>
+                        <p class="mb-0 small mv-text-muted">Medium transparency, soft blur</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mv-glass-medium p-4 text-center mb-4">
+                        <h6 class="mb-2">Medium Glass</h6>
+                        <p class="mb-0 small mv-text-muted">Higher transparency, stronger blur</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mv-glass-strong p-4 text-center mb-4">
+                        <h6 class="mb-2">Strong Glass</h6>
+                        <p class="mb-0 small mv-text-muted">Highest transparency, maximum blur</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card mv-glass mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Glass Card Example</h5>
+                            <p class="card-text">This card demonstrates the glass effect with backdrop blur and transparency.</p>
+                            <button class="btn btn-primary">Action</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mv-glass mb-4">
+                        <div class="card-header">Featured</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Glass Card with Header</h5>
+                            <p class="card-text">Example with header showing layered glass effects.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Neumorphism Showcase -->
+        <section class="component-section mv-glass show-neumorphism" style="display: none;">
+            <h2 class="component-title">Neumorphism Effects</h2>
+            
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="p-4 text-center mb-4" style="border-radius: 16px; background: var(--mv-surface); box-shadow: 8px 8px 16px rgba(0,0,0,0.1), -8px -8px 16px rgba(255,255,255,0.1);">
+                        <h6 class="mb-2">Raised</h6>
+                        <p class="mb-0 small mv-text-muted">Elevated neumorphic effect</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-4 text-center mb-4" style="border-radius: 16px; background: var(--mv-surface); box-shadow: inset 8px 8px 16px rgba(0,0,0,0.1), inset -8px -8px 16px rgba(255,255,255,0.1);">
+                        <h6 class="mb-2">Pressed</h6>
+                        <p class="mb-0 small mv-text-muted">Inset neumorphic effect</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-4 text-center mb-4" style="border-radius: 16px; background: var(--mv-surface); box-shadow: 8px 8px 16px rgba(0,0,0,0.1), -8px -8px 16px rgba(255,255,255,0.1), inset 1px 1px 2px rgba(255,255,255,0.1);">
+                        <h6 class="mb-2">Combined</h6>
+                        <p class="mb-0 small mv-text-muted">Mixed neumorphic effects</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn w-100 h-100 neumorphic-btn" style="border-radius: 16px; background: var(--mv-surface); box-shadow: 8px 8px 16px rgba(0,0,0,0.1), -8px -8px 16px rgba(255,255,255,0.1); border: none;">
+                        <h6 class="mb-2">Interactive</h6>
+                        <p class="mb-0 small mv-text-muted">Click to see effect</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buttons -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Buttons</h2>
+            
+            <!-- Regular Buttons -->
+            <div class="component-demo">
+                <h5 class="mb-3">Regular Buttons</h5>
+                <button class="btn btn-primary">Primary</button>
+                <button class="btn btn-secondary">Secondary</button>
+                <button class="btn btn-success">Success</button>
+                <button class="btn btn-danger">Danger</button>
+                <button class="btn btn-warning">Warning</button>
+                <button class="btn btn-info">Info</button>
+            </div>
+
+            <!-- Outline Buttons -->
+            <div class="component-demo">
+                <h5 class="mb-3">Outline Buttons</h5>
+                <button class="btn btn-outline-primary">Primary</button>
+                <button class="btn btn-outline-secondary">Secondary</button>
+                <button class="btn btn-outline-success">Success</button>
+                <button class="btn btn-outline-danger">Danger</button>
+                <button class="btn btn-outline-warning">Warning</button>
+                <button class="btn btn-outline-info">Info</button>
+            </div>
+
+            <!-- Button Sizes -->
+            <div class="component-demo">
+                <h5 class="mb-3">Button Sizes</h5>
+                <button class="btn btn-primary btn-lg">Large</button>
+                <button class="btn btn-primary">Default</button>
+                <button class="btn btn-primary btn-sm">Small</button>
+            </div>
+
+            <!-- Button States -->
+            <div class="component-demo">
+                <h5 class="mb-3">Button States</h5>
+                <button class="btn btn-primary active">Active</button>
+                <button class="btn btn-primary" disabled>Disabled</button>
+            </div>
+
+            <!-- Icon Buttons -->
+            <div class="component-demo">
+                <h5 class="mb-3">Icon Buttons</h5>
+                <button class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mr-2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Add Item
+                </button>
+                <button class="btn btn-danger">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mr-2">
+                        <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                    Delete
+                </button>
+            </div>
+        </section>
+
+        <!-- Button Groups -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Button Groups</h2>
+            
+            <div class="component-demo">
+                <div class="btn-group" role="group">
+                    <button class="btn btn-primary">Left</button>
+                    <button class="btn btn-primary">Middle</button>
+                    <button class="btn btn-primary">Right</button>
+                </div>
+            </div>
+
+            <div class="component-demo">
+                <div class="btn-group">
+                    <button class="btn btn-primary">Action</button>
+                    <button class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-toggle="mv-dropdown">
+                        <span class="sr-only">Toggle Dropdown</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="#">Action 1</a>
+                        <a class="dropdown-item" href="#">Action 2</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#">Action 3</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alerts -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Alerts</h2>
+            
+            <div class="component-demo">
+                <div class="alert alert-primary" role="alert">
+                    This is a primary alert with <a href="#" class="alert-link">an example link</a>.
+                </div>
+                <div class="alert alert-success" role="alert">
+                    This is a success alert with <a href="#" class="alert-link">an example link</a>.
+                </div>
+                <div class="alert alert-warning" role="alert">
+                    This is a warning alert with <a href="#" class="alert-link">an example link</a>.
+                </div>
+                <div class="alert alert-danger" role="alert">
+                    This is a danger alert with <a href="#" class="alert-link">an example link</a>.
+                </div>
+            </div>
+
+            <!-- Dismissible Alerts -->
+            <div class="component-demo">
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    This is a dismissible info alert.
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Badges -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Badges</h2>
+            
+            <div class="component-demo">
+                <h5 class="mb-3">Regular Badges</h5>
+                <span class="badge badge-primary">Primary</span>
+                <span class="badge badge-secondary">Secondary</span>
+                <span class="badge badge-success">Success</span>
+                <span class="badge badge-danger">Danger</span>
+                <span class="badge badge-warning">Warning</span>
+                <span class="badge badge-info">Info</span>
+            </div>
+
+            <div class="component-demo">
+                <h5 class="mb-3">Pill Badges</h5>
+                <span class="badge badge-pill badge-primary">Primary</span>
+                <span class="badge badge-pill badge-secondary">Secondary</span>
+                <span class="badge badge-pill badge-success">Success</span>
+                <span class="badge badge-pill badge-danger">Danger</span>
+                <span class="badge badge-pill badge-warning">Warning</span>
+                <span class="badge badge-pill badge-info">Info</span>
+            </div>
+        </section>
+
+        <!-- Cards -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Cards</h2>
+            
+            <!-- Basic Card -->
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Basic Card</h5>
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                            <a href="#" class="btn btn-primary">Go somewhere</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Glass Card -->
+                <div class="col-md-4">
+                    <div class="card mv-glass mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Glass Card</h5>
+                            <p class="card-text">A card with glassmorphism effect applied using the mv-glass utility class.</p>
+                            <a href="#" class="btn btn-primary">Go somewhere</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card with Header/Footer -->
+                <div class="col-md-4">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            Featured
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Card with Header</h5>
+                            <p class="card-text">Example card with header and footer sections.</p>
+                        </div>
+                        <div class="card-footer text-muted">
+                            2 days ago
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forms -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Forms</h2>
+            
+            <!-- Text Inputs -->
+            <div class="component-demo">
+                <h5 class="mb-3">Text Inputs</h5>
+                <div class="form-group">
+                    <label>Text Input</label>
+                    <input type="text" class="form-control" placeholder="Enter text">
+                </div>
+                <div class="form-group">
+                    <label>Email Input</label>
+                    <input type="email" class="form-control" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label>Password Input</label>
+                    <input type="password" class="form-control" placeholder="Password">
+                </div>
+            </div>
+
+            <!-- Textarea -->
+            <div class="component-demo">
+                <h5 class="mb-3">Textarea</h5>
+                <div class="form-group">
+                    <label>Textarea</label>
+                    <textarea class="form-control" rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Select -->
+            <div class="component-demo">
+                <h5 class="mb-3">Select</h5>
+                <div class="form-group">
+                    <label>Select</label>
+                    <select class="form-control">
+                        <option>Option 1</option>
+                        <option>Option 2</option>
+                        <option>Option 3</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Checkboxes and Radios -->
+            <div class="component-demo">
+                <h5 class="mb-3">Checkboxes and Radios</h5>
+                <div class="form-check mb-2">
+                    <input type="checkbox" class="form-check-input" id="check1">
+                    <label class="form-check-label" for="check1">Checkbox 1</label>
+                </div>
+                <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input" id="check2">
+                    <label class="form-check-label" for="check2">Checkbox 2</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input type="radio" class="form-check-input" name="radio" id="radio1">
+                    <label class="form-check-label" for="radio1">Radio 1</label>
+                </div>
+                <div class="form-check">
+                    <input type="radio" class="form-check-input" name="radio" id="radio2">
+                    <label class="form-check-label" for="radio2">Radio 2</label>
+                </div>
+            </div>
+
+            <!-- Custom Switch -->
+            <div class="component-demo">
+                <h5 class="mb-3">Custom Switch</h5>
+                <div class="custom-control custom-switch">
+                    <input type="checkbox" class="custom-control-input" id="switch1">
+                    <label class="custom-control-label" for="switch1">Toggle switch</label>
+                </div>
+            </div>
+
+            <!-- Input Groups -->
+            <div class="component-demo">
+                <h5 class="mb-3">Input Groups</h5>
+                <div class="input-group mb-3">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">@</span>
+                    </div>
+                    <input type="text" class="form-control" placeholder="Username">
+                </div>
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Search">
+                    <div class="input-group-append">
+                        <button class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Validation States -->
+            <div class="component-demo">
+                <h5 class="mb-3">Validation States</h5>
+                <div class="form-group">
+                    <input type="text" class="form-control is-valid" value="Valid input">
+                    <div class="valid-feedback">
+                        Looks good!
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control is-invalid" value="Invalid input">
+                    <div class="invalid-feedback">
+                        Please provide valid input.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tables -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Tables</h2>
+            
+            <!-- Basic Table -->
+            <div class="component-demo">
+                <h5 class="mb-3">Basic Table</h5>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>First</th>
+                            <th>Last</th>
+                            <th>Handle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>@mdo</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>@fat</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Striped Table -->
+            <div class="component-demo">
+                <h5 class="mb-3">Striped Table</h5>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>First</th>
+                            <th>Last</th>
+                            <th>Handle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>@mdo</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>@fat</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Bordered Table -->
+            <div class="component-demo">
+                <h5 class="mb-3">Bordered Table</h5>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>First</th>
+                            <th>Last</th>
+                            <th>Handle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>@mdo</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Jacob</td>
+                            <td>Thornton</td>
+                            <td>@fat</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Progress -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Progress Bars</h2>
+            
+            <div class="component-demo">
+                <div class="progress mb-3">
+                    <div class="progress-bar" role="progressbar" style="width: 25%"></div>
+                </div>
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: 50%"></div>
+                </div>
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-info" role="progressbar" style="width: 75%"></div>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar bg-warning" role="progressbar" style="width: 100%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spinners -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Spinners</h2>
+            
+            <div class="component-demo">
+                <div class="spinner-border text-primary m-2" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <div class="spinner-border text-secondary m-2" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <div class="spinner-grow text-primary m-2" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <div class="spinner-grow text-secondary m-2" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modals -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Modals</h2>
+            
+            <div class="component-demo">
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                    Launch demo modal
+                </button>
+
+                <div class="modal fade" id="exampleModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content mv-glass">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Modal title</h5>
+                                <button type="button" class="close" data-dismiss="modal">
+                                    <span>&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Modal body text goes here.</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary">Save changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tooltips & Popovers -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Tooltips & Popovers</h2>
+            
+            <div class="component-demo">
+                <button type="button" class="btn btn-secondary" data-toggle="tooltip" data-placement="top" title="Tooltip on top">
+                    Tooltip on top
+                </button>
+
+                <button type="button" class="btn btn-secondary" data-toggle="popover" data-placement="right" title="Popover title" data-content="And here's some amazing content. It's very engaging. Right?">
+                    Click for popover
+                </button>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Navigation</h2>
+            
+            <!-- Tabs -->
+            <div class="component-demo">
+                <h5 class="mb-3">Tabs</h5>
+                <ul class="nav nav-tabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Active</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Link</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Link</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Pills -->
+            <div class="component-demo">
+                <h5 class="mb-3">Pills</h5>
+                <ul class="nav nav-pills">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Active</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Link</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Link</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- List Groups -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">List Groups</h2>
+            
+            <div class="component-demo">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action active">Active item</a>
+                    <a href="#" class="list-group-item list-group-item-action">Regular item</a>
+                    <a href="#" class="list-group-item list-group-item-action disabled">Disabled item</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Components -->
+        <section class="component-section mv-glass">
+            <h2 class="component-title">Custom Components</h2>
+            
+            <!-- KPI Cards -->
+            <div class="component-demo">
+                <h5 class="mb-3">KPI Cards</h5>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="mv-kpi-card glass">
+                            <h3 class="mb-2">2,451</h3>
+                            <p class="mb-0 mv-text-muted">Total Users</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avatars -->
+            <div class="component-demo">
+                <h5 class="mb-3">Avatars</h5>
+                <img src="https://ui-avatars.com/api/?name=John+Doe" alt="Avatar" class="mv-avatar mv-avatar-sm">
+                <img src="https://ui-avatars.com/api/?name=John+Doe" alt="Avatar" class="mv-avatar">
+                <img src="https://ui-avatars.com/api/?name=John+Doe" alt="Avatar" class="mv-avatar mv-avatar-lg">
+            </div>
+
+            <!-- Status Indicators -->
+            <div class="component-demo">
+                <h5 class="mb-3">Status Indicators</h5>
+                <div class="d-flex align-items-center mb-2">
+                    <span class="mv-status online"></span>
+                    <span>Online</span>
+                </div>
+                <div class="d-flex align-items-center mb-2">
+                    <span class="mv-status away"></span>
+                    <span>Away</span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="mv-status offline"></span>
+                    <span>Offline</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js"></script>
+    
+    <!-- MacVision Theme JS -->
+    <script src="assets/js/macvision.js"></script>
+
+    <!-- Initialize Bootstrap tooltips and popovers -->
+    <script>
+        // Initialize Bootstrap components
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+            $('[data-toggle="popover"]').popover();
+        });
+
+        // Update theme text
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeText = document.querySelector('.theme-text');
+        const lightIcon = document.querySelector('.theme-icon-light');
+        const darkIcon = document.querySelector('.theme-icon-dark');
+
+        function updateThemeUI(theme) {
+            if (theme === 'dark') {
+                themeText.textContent = 'Dark Mode';
+                lightIcon.style.display = 'none';
+                darkIcon.style.display = 'block';
+            } else {
+                themeText.textContent = 'Light Mode';
+                lightIcon.style.display = 'block';
+                darkIcon.style.display = 'none';
+            }
+        }
+
+        // Initial theme
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        updateThemeUI(currentTheme);
+
+        // Theme change listener
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'data-theme') {
+                    const theme = document.documentElement.getAttribute('data-theme');
+                    updateThemeUI(theme);
+                }
+            });
+        });
+
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+        });
+
+        // Toggle sections
+        document.querySelector('[onclick="document.body.classList.toggle(\'show-glass\')"]').addEventListener('click', function() {
+            document.querySelector('.show-glass').style.display = document.body.classList.contains('show-glass') ? 'block' : 'none';
+            document.querySelector('.show-neumorphism').style.display = 'none';
+            document.body.classList.remove('show-neumorphism');
+        });
+
+        document.querySelector('[onclick="document.body.classList.toggle(\'show-neumorphism\')"]').addEventListener('click', function() {
+            document.querySelector('.show-neumorphism').style.display = document.body.classList.contains('show-neumorphism') ? 'block' : 'none';
+            document.querySelector('.show-glass').style.display = 'none';
+            document.body.classList.remove('show-glass');
+        });
+
+        // Show glass section by default
+        document.body.classList.add('show-glass');
+        document.querySelector('.show-glass').style.display = 'block';
+        document.querySelector('.show-neumorphism').style.display = 'none';
+    </script>
+</body>
+</html>
